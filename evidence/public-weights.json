@@ -1,0 +1,17 @@
+{
+  "revision": "900d704785a9c33062361bf7d773655f99d30fe6",
+  "files": {
+    "Qwen4-35B-A3B-Q4_K_M.gguf": {
+      "public_url": "https://huggingface.co/loom-fun/Qwen4-35B-A3B-GGUF/resolve/900d704785a9c33062361bf7d773655f99d30fe6/Qwen4-35B-A3B-Q4_K_M.gguf",
+      "bytes": 36007915136,
+      "sha256": "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea"
+    },
+    "mtp-Qwen4-35B-A3B-Q4_K_M.gguf": {
+      "public_url": "https://huggingface.co/loom-fun/Qwen4-35B-A3B-GGUF/resolve/900d704785a9c33062361bf7d773655f99d30fe6/mtp-Qwen4-35B-A3B-Q4_K_M.gguf",
+      "bytes": 1288913120,
+      "sha256": "f77f351497d0f9143b8164a20170468715b77265370f75b5bc06e08c78e54330"
+    }
+  },
+  "origin_revision": "139730111990ae9f6dee8c4660d15a3b7a127c95",
+  "repository": "loom-fun/Qwen4-35B-A3B-GGUF"
+}

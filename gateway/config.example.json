@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "port": 18110,
+  "allowed_networks": ["127.0.0.1/32"],
+  "api_key_file": "client.key",
+  "upstream_key_file": "../api.key",
+  "tls": {
+    "chain": "server.crt",
+    "private_key": "server.key"
+  }
+}

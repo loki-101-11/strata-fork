@@ -1,0 +1,67 @@
+{
+  "upstream_revision": "ac85058cad203cbd5aa2ea726fe2156a162eb0ef",
+  "source": "pinned public GitHub archive",
+  "patch_check": "passed",
+  "isolated_source_reconstruction": "wrapper --prepare-only produced the same engine tree used by the clean build (recursive file comparison)",
+  "configure_and_full_build": "passed",
+  "target": "strata",
+  "compiler": "AMD clang ROCm 7.2.0, GNU C++ 13.3",
+  "cmake": "3.28.3",
+  "gpu_arch": "gfx1100",
+  "model_geometry": "q4_lite",
+  "binary_sha256": "e342ff6cd578262b5ec742a5c8877bd33c5d13774c8b3fbf4a0642287619fe72",
+  "binary_bytes": 41128888,
+  "reference_binary_sha256": "870db648c1143400faeb551643ef8b4c50ea29e8946560b39f392af5e684a739",
+  "version": "strata 0.1.73",
+  "unresolved_dynamic_dependencies": 0,
+  "resolved_rocm_sonames": [
+    "libamd_comgr.so.3",
+    "libamdhip64.so.7",
+    "libhipblas.so.3",
+    "libhipblaslt.so.1",
+    "libhsa-runtime64.so.1",
+    "librocblas.so.5",
+    "librocprofiler-register.so.0",
+    "librocroller.so.1",
+    "librocsolver.so.0",
+    "libroctx64.so.4"
+  ],
+  "device_elf_text_sha256_by_translation_unit": {
+    "q4lab_scores.cu.o": {
+      "original_sha256": "f3df3e88af4c937eabbc48bd5b437d5250ea356e3405c312a1166320ed692981",
+      "clean_sha256": "f3df3e88af4c937eabbc48bd5b437d5250ea356e3405c312a1166320ed692981",
+      "identical": true
+    },
+    "iq_kernels.cu.o": {
+      "original_sha256": "192fcafe78a58ff3893bd1e9034bef5843f708ef04415b7033dc95267c5f90b6",
+      "clean_sha256": "192fcafe78a58ff3893bd1e9034bef5843f708ef04415b7033dc95267c5f90b6",
+      "identical": true
+    },
+    "kernels.cu.o": {
+      "original_sha256": "252e01abb2f3c57dcec32814574010504e342ae3748059a8614714bfc7d8eca7",
+      "clean_sha256": "252e01abb2f3c57dcec32814574010504e342ae3748059a8614714bfc7d8eca7",
+      "identical": true
+    },
+    "qsa_prompt_attn.cu.o": {
+      "original_sha256": "d582b646fa659655360dcbc686ae126c1f89c78fde234c752c4e187aa70d5fe4",
+      "clean_sha256": "d582b646fa659655360dcbc686ae126c1f89c78fde234c752c4e187aa70d5fe4",
+      "identical": true
+    },
+    "q4lab_record.cu.o": {
+      "original_sha256": "ef78a20c9fdfb8857db61bef877cc2a3bfccbb3172924d553aedd20c228956d2",
+      "clean_sha256": "ef78a20c9fdfb8857db61bef877cc2a3bfccbb3172924d553aedd20c228956d2",
+      "identical": true
+    },
+    "q4lab_reverse.cu.o": {
+      "original_sha256": "f9e664ed0449f7a969b71c8e32fd46c619e25f7f8d37e501673ddf5bc7eefc6d",
+      "clean_sha256": "f9e664ed0449f7a969b71c8e32fd46c619e25f7f8d37e501673ddf5bc7eefc6d",
+      "identical": true
+    }
+  },
+  "prefill_host_elf_text": {
+    "reference_section_count": 156,
+    "clean_section_count": 156,
+    "same_named_section_hashes": 156,
+    "all_text_sections_identical": true
+  }
+}

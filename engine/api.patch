@@ -1,0 +1,51 @@
+--- a/terminal/serve/server.py
++++ b/terminal/serve/server.py
+@@ -3918,6 +3918,9 @@
+     if ling32_kind.is_ling32(cfg):               # the Ling-3.2-Air engine takes its own flags (serve/ling32_kind.py)
+         return ling32_kind.engine_args(cfg, exe, announce=announce)
+     args = list(cfg["args"])
++    if cfg.get("qwen4_35b_verified_profile") is True:
++        # The model-specific native pack and MTP are already resolved.
++        return args
+     # "user_args" (strata_control/user_args.py): the options the person set by hand, over the generated ones at every start,
+     # so a setup run or the app rewriting "args" cannot undo them (#3216 #3215 #3270)
+     # #6203: the options of "args" that differ from "args_written" were put there by hand and count the same (docs/TERMINAL_LAUNCH.md): drafting.apply below
+@@ -4913,7 +4916,8 @@
+         """The context the endpoints report (/v1/status, /v1/models, /props, /health, /slots, /metrics): the engine's,
+         or the last one it reported while it restarts (max_context is 0 until READY, and a client that sizes its
+         prompt from it would send nothing, #351).  Reporting only: requests are checked in prepare()."""
+-        return int(getattr(self.engine, "max_context", 0) or getattr(self.engine, "known_ctx", 0) or 0)
++        engine_ctx = int(getattr(self.engine, "max_context", 0) or getattr(self.engine, "known_ctx", 0) or 0)
++        return max(0, engine_ctx - getattr(self, "private_context_slack", 0))
+ 
+     def output_cap(self) -> int:
+         """#6402: the most tokens one answer may run to, for a client that sizes a request from /v1/models.  That is
+@@ -4921,7 +4925,7 @@
+         max_tokens gets exactly that - lowered by the web app's Chat setting for max_tokens when that is smaller
+         (the server sends it for every request that carries none).  No prompt is counted here: a prompt shortens
+         the room at request time, and fit_max_tokens shortens a request to what is left."""
+-        room = max(0, self.reported_ctx() - CTX_SLACK)
++        room = max(0, self.reported_ctx() - CTX_SLACK + getattr(self, "private_context_slack", 0))
+         shared = self.shared.get("max_tokens")
+         if isinstance(shared, int) and not isinstance(shared, bool) and shared > 0:
+             room = min(room, shared)
+@@ -6050,7 +6054,9 @@
+                 ctx = getattr(self.engine, "known_ctx", 0)
+                 if ctx <= 0:
+                     raise EngineStarting("the engine is starting (a minute or two); try again shortly")
+-            room = ctx - CTX_SLACK - len(ids)
++            private_slack = getattr(self, "private_context_slack", 0)
++            ctx -= private_slack
++            room = ctx - (CTX_SLACK - private_slack) - len(ids)
+             if max_new is None or max_new <= 0 or (self.fit_max_tokens and room < 1):
+                 if room < 1:
+                     # A prompt refused for the context is not kept (#567): the client cannot resend it unchanged.  The
+@@ -10055,6 +10061,8 @@
+                   model_name=default_model_name(cfg), vision=vision,
+                   sampling_defaults=sampling_defaults,
+                   fit_max_tokens=a.fit_max_tokens or (not a.no_fit_max_tokens and cfg.get("fit_max_tokens") is not False))
++    if cfg.get("qwen4_35b_verified_profile") is True:
++        svc.private_context_slack = CTX_SLACK
+     svc.launch_attestation = launch_attestation
+     if cfg.get("arch") == "hy4-flash" and "--vision-shard" in cfg.get("args", []) and a.engine == "strata":
+         svc.vision = Hy4FlashPictures(tmp_dir=Path(cfg["log"]).parent / "hy4-flash-pictures" if cfg.get("log") else None)

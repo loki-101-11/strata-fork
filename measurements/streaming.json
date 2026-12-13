@@ -1,0 +1,24 @@
+{
+  "first": {
+    "input": 32768,
+    "reused": 0,
+    "output": 31,
+    "done": true
+  },
+  "follow": {
+    "input": 32819,
+    "reused": 32798,
+    "output": 8,
+    "done": true
+  },
+  "checks": {
+    "fresh": true,
+    "ordered_codes": true,
+    "exact_second": true,
+    "reuse": true,
+    "same_engine": true,
+    "same_selection": true,
+    "guard": true,
+    "idle": true
+  }
+}

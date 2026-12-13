@@ -1,0 +1,163 @@
+{
+  "upstream_revision": "ac85058cad203cbd5aa2ea726fe2156a162eb0ef",
+  "patch_sha256": "ceadaea844d66acc8b016c4ea7426c1c245850d32a3ff9d5d39e4539d556672d",
+  "target": "gfx1100 q4_lite",
+  "build": "ROCm 7.2.0 / Clang 22.0.0 / GNU C++ 13.3 / CMake 3.28.3",
+  "reference_binary_sha256": "d0cfddaf8aac19f382bddd8b220312956e2af5c531ea72f2168cf127c4b512af",
+  "rebuilt_binary_sha256": "5b2fd55c01c815b0eef845fd2315fafd6e91a2d99e99139752e81ef3dad4c17f",
+  "version": "strata 0.1.73",
+  "unresolved_symbols": 0,
+  "inference_tested_for_rebuild": false,
+  "gpu_text_sha256": {
+    "q4lab_scores.cu": {
+      "reference": "f3df3e88af4c937eabbc48bd5b437d5250ea356e3405c312a1166320ed692981",
+      "rebuild": "f3df3e88af4c937eabbc48bd5b437d5250ea356e3405c312a1166320ed692981",
+      "identical": true
+    },
+    "iq_kernels.cu": {
+      "reference": "5c41c53f579c85897efe0280c9b095a3e91802de2163e485f1c71cff0cb37f4d",
+      "rebuild": "5c41c53f579c85897efe0280c9b095a3e91802de2163e485f1c71cff0cb37f4d",
+      "identical": true
+    },
+    "kernels.cu": {
+      "reference": "d2b61c45a764a98d1ccfa0cd2682fe795f4c9544239629eee2ecf20e5f47b67d",
+      "rebuild": "d2b61c45a764a98d1ccfa0cd2682fe795f4c9544239629eee2ecf20e5f47b67d",
+      "identical": true
+    },
+    "qsa_prompt_attn.cu": {
+      "reference": "e6a62c9646b4f41b6b789343d9212678243fb9b6442e34eb7a7b3ccdd781c2f4",
+      "rebuild": "e6a62c9646b4f41b6b789343d9212678243fb9b6442e34eb7a7b3ccdd781c2f4",
+      "identical": true
+    },
+    "q4lab_record.cu": {
+      "reference": "ef78a20c9fdfb8857db61bef877cc2a3bfccbb3172924d553aedd20c228956d2",
+      "rebuild": "ef78a20c9fdfb8857db61bef877cc2a3bfccbb3172924d553aedd20c228956d2",
+      "identical": true
+    },
+    "q4lab_reverse.cu": {
+      "reference": "f9e664ed0449f7a969b71c8e32fd46c619e25f7f8d37e501673ddf5bc7eefc6d",
+      "rebuild": "f9e664ed0449f7a969b71c8e32fd46c619e25f7f8d37e501673ddf5bc7eefc6d",
+      "identical": true
+    },
+    "wmma_gemm.cu": {
+      "reference": "804b1322444458ab6b97482197c00c47425ee1653c113f8c3bd78f7df4718d3d",
+      "rebuild": "804b1322444458ab6b97482197c00c47425ee1653c113f8c3bd78f7df4718d3d",
+      "identical": true
+    },
+    "gemm.cu": {
+      "reference": "76fb9a6a6efcaea53303ef3289a0140e74f315815d0db6d123f2d67a6209df17",
+      "rebuild": "76fb9a6a6efcaea53303ef3289a0140e74f315815d0db6d123f2d67a6209df17",
+      "identical": true
+    },
+    "mtp_prefill.cu": {
+      "reference": "ec01f462bea4c5d2c21eeabe6c1cf5da17b1f928c870e4e341afd8651dcd5c82",
+      "rebuild": "ec01f462bea4c5d2c21eeabe6c1cf5da17b1f928c870e4e341afd8651dcd5c82",
+      "identical": true
+    },
+    "native_ple_postops.cu": {
+      "reference": "29e80bdfedb9fbbbfbd9b833761d31ed110bb5cb61e824df0bc10577f972064b",
+      "rebuild": "29e80bdfedb9fbbbfbd9b833761d31ed110bb5cb61e824df0bc10577f972064b",
+      "identical": true
+    },
+    "qsa_select.cu": {
+      "reference": "930cd39d70e94db5c40fde368784275da14821592fc664e830374f5526d3f581",
+      "rebuild": "930cd39d70e94db5c40fde368784275da14821592fc664e830374f5526d3f581",
+      "identical": true
+    },
+    "dequant_bf16.cu": {
+      "reference": "f5ac07da8ba2378d1e59670a81e56a06bf6b953d2a5fb3566c2a4abf3192fa3e",
+      "rebuild": "f5ac07da8ba2378d1e59670a81e56a06bf6b953d2a5fb3566c2a4abf3192fa3e",
+      "identical": true
+    },
+    "verify_kernels.cu": {
+      "reference": "00c6529242f7304dafaf85ad261c0df4b442fa9275a415991564c337de1f9008",
+      "rebuild": "00c6529242f7304dafaf85ad261c0df4b442fa9275a415991564c337de1f9008",
+      "identical": true
+    },
+    "router_top10.cu": {
+      "reference": "ec8c77c78619aa970dcb4d217ae58adfdc2e16667a5255ce97af1ee85ccfb9ea",
+      "rebuild": "ec8c77c78619aa970dcb4d217ae58adfdc2e16667a5255ce97af1ee85ccfb9ea",
+      "identical": true
+    },
+    "rdna_mmvq.cu": {
+      "reference": "ee50b45666f9f88baf1f8ed27e5931cc8b10dfe4064527ce3493e4630d195a84",
+      "rebuild": "ee50b45666f9f88baf1f8ed27e5931cc8b10dfe4064527ce3493e4630d195a84",
+      "identical": true
+    },
+    "dense_prior.cu": {
+      "reference": "5a63a7fd25fa93a015c864b0ce47640a30325aa7988d5a8130a7965a8eed41db",
+      "rebuild": "5a63a7fd25fa93a015c864b0ce47640a30325aa7988d5a8130a7965a8eed41db",
+      "identical": true
+    },
+    "shared_expert.cu": {
+      "reference": "5abbe9ec69423b65f38a6fa2952597d9706f0f98abfd3a53af1c92545f1027de",
+      "rebuild": "5abbe9ec69423b65f38a6fa2952597d9706f0f98abfd3a53af1c92545f1027de",
+      "identical": true
+    },
+    "sampler.cu": {
+      "reference": "8e7b376f59ff6a63b0c135ba1dcad133f26cc134f964edbf3d5d6ffa63d7cae0",
+      "rebuild": "8e7b376f59ff6a63b0c135ba1dcad133f26cc134f964edbf3d5d6ffa63d7cae0",
+      "identical": true
+    },
+    "dflash2.cu": {
+      "reference": "7be271a3ec25e70bf25ce53236640803389eff8a7511d5886d1b01daa3ca1de1",
+      "rebuild": "7be271a3ec25e70bf25ce53236640803389eff8a7511d5886d1b01daa3ca1de1",
+      "identical": true
+    },
+    "qsa_decode_attn.cu": {
+      "reference": "2443bf7a76c89a8f6bf30504dadcaedc7f9fff16d5d03303226574e66c502b68",
+      "rebuild": "2443bf7a76c89a8f6bf30504dadcaedc7f9fff16d5d03303226574e66c502b68",
+      "identical": true
+    },
+    "fused_gr.cu": {
+      "reference": "e5bf009285b69118e3e200db4791f399d7912b1160d77ea7a2080471f5f1cb97",
+      "rebuild": "e5bf009285b69118e3e200db4791f399d7912b1160d77ea7a2080471f5f1cb97",
+      "identical": true
+    },
+    "verify_group.cu": {
+      "reference": "ce146801150cd5f5657e0c4a2151807074e4318776359fa4d3db7f845cfe30da",
+      "rebuild": "ce146801150cd5f5657e0c4a2151807074e4318776359fa4d3db7f845cfe30da",
+      "identical": true
+    }
+  },
+  "cpu_text_sections": {
+    "generate.cpp": {
+      "reference_sections": 520,
+      "rebuild_sections": 520,
+      "matched_sections": 520,
+      "identical": true
+    },
+    "prefill.cpp": {
+      "reference_sections": 158,
+      "rebuild_sections": 158,
+      "matched_sections": 158,
+      "identical": true
+    },
+    "verify.cpp": {
+      "reference_sections": 58,
+      "rebuild_sections": 58,
+      "matched_sections": 58,
+      "identical": true
+    },
+    "mtp.cpp": {
+      "reference_sections": 26,
+      "rebuild_sections": 26,
+      "matched_sections": 26,
+      "identical": true
+    },
+    "dflash2.cpp": {
+      "reference_sections": 28,
+      "rebuild_sections": 28,
+      "matched_sections": 28,
+      "identical": true
+    }
+  },
+  "reference_device_code": {
+    "images": 66,
+    "sorted_text_digest_sha256": "3c15f5f4f12d8a6e02af0aecaed407c420306f363faf66ddb26f8799e171686e"
+  },
+  "rebuilt_device_code": {
+    "images": 66,
+    "sorted_text_digest_sha256": "3c15f5f4f12d8a6e02af0aecaed407c420306f363faf66ddb26f8799e171686e"
+  }
+}

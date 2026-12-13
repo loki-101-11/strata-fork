@@ -1,0 +1,16 @@
+{
+  "pack/conversions.json": "78af0b711eeab5f3111e4c66ef9f58e7aeca4d18704be698450ef6551a72b77c",
+  "pack/dense.bin": "983b07e97b8ebb7130dd3c3eeed9031109cb15eb717e4d0ffcb36273afcdb656",
+  "pack/index.txt": "b47d640b1f6d47902e1073abdc5a0ff5b801175fb61275f368ae1f09baca3f15",
+  "pack/native_experts.txt": "5d6e234fb605b94e129fba51c843a1bbd9f75d00fcae7bc85e83bbd870996a2f",
+  "pack/tokenizer/chat_template.jinja": "fa5c7fb06ab489f810663114f507c0473460162d89721c3b6b85081a1b65da4f",
+  "pack/tokenizer/merges.txt": "4ba698529766c7a2f5052083ea10cdf2485577f5237a332ee291054eb11e3332",
+  "pack/tokenizer/token_type.json": "4b6efcb1612066847b5ad7522d44908d311484f022bd521f470daa621c29db36",
+  "pack/tokenizer/tokenizer.json": "c931255288f4b36a41a5dab6e5d764c139fd9b69e29711c6cef1839369b986d2",
+  "pack/tokenizer/vocab.json": "4ba64f0332abcfb0b600b7df1537d1e836e68009d5fb7cdb77339738dc6365c4",
+  "mtp/dense.bin": "e8f5a67322c42fcb27d1430880a693543fab926a3ebf8d33a9e865fe24ca685d",
+  "mtp/dense.txt": "9d475b858ef422d4ebd37bd5e554b736e37c24d067e301d1ea1a0d31492e8be5",
+  "mtp/experts.bin": "1006b032c2d415d5409e78cf55c10e3b79ee80202219517f6173bbee424c75a5",
+  "mtp/experts.txt": "f7262dabea30b6d6e83660f90f2fe6df7db3710e87799ef414e4854503584ba3",
+  "expert-profile.bin": "2d2b771dcf90d3a9d56b0ebb4180717eade94adbf4392308dfe90782040a292c"
+}

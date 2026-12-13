@@ -1,0 +1,8 @@
+# For model packing and interactive chat. Offline trace replay uses the standard library.
+numpy==2.3.3
+Jinja2==3.1.6
+regex==2024.11.6
+PyYAML==6.0.3
+requests>=2.32.4,<3
+psutil>=6,<8
+tqdm>=4.66,<5

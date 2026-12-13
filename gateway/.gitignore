@@ -1,0 +1,5 @@
+/target/
+/local/
+*.key
+*.crt
+*.pem

@@ -1,0 +1,68 @@
+{
+  "base_commit": "ac85058cad203cbd5aa2ea726fe2156a162eb0ef",
+  "archive_bytes": 49492123,
+  "archive_sha256": "eb830a7c8941f1a996a962d252e4eaf62cb2ac7b21c16354bcec5d925c58a941",
+  "patch_sha256": "6cf1bc5207b63519b3d70a33890edd25e3edb31bf2839d6539164424efc929f9",
+  "touched_files": {
+    "engine/cmake/strata_gpu_engine.cmake": {
+      "base_sha256": "ad209bdce5b5d4bc4e5c1107035d063d8ce8914a9e2b3dfb37983229f6096830",
+      "patched_sha256": "e6235b8837f567647fc164f3cf8645d8681561bf91da911565dad99d4587265a"
+    },
+    "engine/include/strata/artifact/gguf_reader.hpp": {
+      "base_sha256": "f3823c892bbda8f012b06fb646711a8b20e7aeed9d9c6c2e6ef13cf0a8b391c8",
+      "patched_sha256": "b2a96377c141cb398d84d97e6afb0fb529779b041f527cba1747cba3ecb1eb47"
+    },
+    "engine/src/kernels/cuda/i8_expert.cuh": {
+      "base_sha256": "c0b19aee828f713d2f88af927686cc4ac969964b278255e1a935f5490b087728",
+      "patched_sha256": "5b637255502a33ff05f3c9984d5e3066053406b9924013991670d0b9a054d82e"
+    },
+    "engine/src/kernels/cuda/iq_kernels.cu": {
+      "base_sha256": "0ad20d3cfe6ef920f502e60de88bafe67b71afafd8a9d68b5d05b876c4f4d2c2",
+      "patched_sha256": "6a1b14c70eaae7eb5d590d6cff478d5a4f5ff3912f56b2d013a3172e40c60289"
+    },
+    "engine/src/kernels/cuda/matrix.cuh": {
+      "base_sha256": null,
+      "patched_sha256": "0462393bebb74cd2a8636e6064f84fd55a24b86b6ef9e85dd303425fc689698b"
+    },
+    "engine/src/kernels/cuda/qsa_prompt_attn.cu": {
+      "base_sha256": "db90c50fcbb91efb7d742575235da03ecca43f3b9cc443f204ae11e171718e59",
+      "patched_sha256": "42105a0be4d58e1b908e8fa34f8484162f86d477520c2259cd8eac75564acd48"
+    },
+    "engine/src/prefill/conv.inc": {
+      "base_sha256": null,
+      "patched_sha256": "0a1df91c460326a0ecdb3a5c91881a910527c5842299ef4f76153872c3a51e3d"
+    },
+    "engine/src/prefill/kernels.cu": {
+      "base_sha256": "859c41c8ee5d1e9eebe97ff7ef7756acdd2bd30c72f7ed39d160037060c68572",
+      "patched_sha256": "7954a8c3059c0f3135c7d96bfe19ea1d7a7f13661b17fd8460959958edde242b"
+    },
+    "engine/src/prefill/prefill.cpp": {
+      "base_sha256": "d02c713904139c6bcdc97837d906edcbcc89b374d872a597071827a184c75f16",
+      "patched_sha256": "479ea7a15e4f0b936d6fdc3b96931341209d74288d853a1ee4548cebceebdbe8"
+    },
+    "engine/src/prefill/q4lab_record.cu": {
+      "base_sha256": null,
+      "patched_sha256": "f051f75512c2af98bac7ffcba0076447fa113c4141962322c2570d009e5c09aa"
+    },
+    "engine/src/prefill/q4lab_reverse.cu": {
+      "base_sha256": null,
+      "patched_sha256": "50f9e8056d08ffcb46e5e38bbefab9150e3c51c8efa394b90b12c889518d1ee0"
+    },
+    "engine/src/prefill/q4lab_scores.cu": {
+      "base_sha256": null,
+      "patched_sha256": "9bf9668f38eaf168e4b487535d1cb9c23e6f60e1cea2bb3482860542a63c38fa"
+    },
+    "engine/src/prefill/record.hpp": {
+      "base_sha256": null,
+      "patched_sha256": "e19fac14262332c70c069e2bb9ca72619c59478ddab60818778cfd755194eb32"
+    },
+    "engine/src/prefill/selector.hpp": {
+      "base_sha256": null,
+      "patched_sha256": "f01f75931b62c53e0f10a4ebf48dcec5fb090901ed97f1acc12e86a07d8ab9ac"
+    },
+    "engine/src/prefill/split.inc": {
+      "base_sha256": null,
+      "patched_sha256": "a13f7355c1adfa572203adca8d6f4e5054c9fcf8f83aa8c26ed6b538d86f06fd"
+    }
+  }
+}
