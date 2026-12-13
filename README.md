@@ -2,7 +2,9 @@
 
 Radeon RX 7900 XTX 한 장으로 **Qwen4-35B-A3B Q4_K_M**을 실행하는 Linux용 Strata HIP 빌드입니다. OpenAI 호환 채팅 API와 스트리밍을 지원합니다. 한 번에 한 모델을 실행하며, 두 프로필은 같은 본체 파일을 공유합니다.
 
-[사람용 설치](#사람용-설치) · [에이전트용 설치](#에이전트용-설치) · [속도와 측정 조건](#속도와-측정-조건) · [LAN 연결](gateway/README.md)
+[English](README.en.md) · [사람용 설치](#사람용-설치) · [속도와 측정 조건](#속도와-측정-조건) · [LAN 연결](gateway/README.md)
+
+에이전트로 설치할 때는 [AGENTS.md](AGENTS.md)를 따르세요.
 
 | 프로필 | 입력과 출력을 합친 한도 | 초안 생성 | 용도 |
 | --- | ---: | --- | --- |
@@ -13,11 +15,20 @@ Radeon RX 7900 XTX 한 장으로 **Qwen4-35B-A3B Q4_K_M**을 실행하는 Linux�
 
 ## 사람용 설치
 
-**준비물**은 Linux x86-64, RX 7900 XTX 24 GiB 한 장(HIP 장치 0), ROCm 7.2.0 개발 환경(hipBLAS, rocBLAS, hipBLASLt 포함), Python 3.11~3.13과 venv, CMake, C++20 컴파일러, Bash, Git, curl, GNU tar와 coreutils입니다. 테스트 환경은 RAM 88 GiB입니다. 실행 전에 가용 RAM이 62 GiB 이상이고 대상 GPU의 메모리 사용량이 1 GiB 미만인지 확인합니다. 새 설치 시 디스크 여유 공간은 50 GiB 이상을 권장합니다.
+### 준비물
+
+- Linux x86-64와 Radeon RX 7900 XTX 24 GiB 한 장(HIP 장치 0)
+- hipBLAS, rocBLAS, hipBLASLt를 포함한 ROCm 7.2.0 개발 환경
+- Python 3.11–3.13과 venv, CMake, C++20 컴파일러, Bash, Git, curl, GNU tar, GNU coreutils
+- 새 설치 시 디스크 여유 공간 50 GiB 이상 권장
+
+테스트 환경의 시스템 RAM은 88 GiB입니다. 실행기는 서버를 시작할 때 가용 RAM이 62 GiB 이상이고 대상 GPU의 메모리 사용량이 1 GiB 미만인지 확인합니다.
 
 ### 1. 모델과 엔진 준비
 
-저장소 읽기 권한이 있는 계정으로 복제하세요. [가중치와 배포 조건](weights/README.md), [256K 초안 모델](weights/draft.md)을 확인한 후 실행하세요. 첫 설치는 모델 약 35.5 GiB와 빌드에 필요한 파일을 받습니다.
+[가중치와 배포 조건](weights/README.md), [256K 초안 모델](weights/draft.md)을 먼저 확인하세요. 256K를 처음 설치하면 모델 파일 약 35.5 GiB와 빌드에 필요한 파일을 내려받습니다.
+
+저장소 읽기 권한이 있는 계정으로 복제하세요. 소스 압축본을 받았다면 압축을 푼 폴더에서 마지막 명령만 실행하세요.
 
 ```bash
 git clone https://github.com/loki-101-11/strata-fork.git
@@ -37,11 +48,10 @@ GPU가 비어 있고 장치 0이 대상 카드인지 확인하세요. 아래 명
 
 ### 3. 채팅 확인
 
-다른 터미널에서 같은 저장소로 이동한 뒤 실행합니다. 첫 명령의 기대 답은 `5`입니다.
+다른 터미널에서 같은 저장소로 이동한 뒤 실행합니다. 기대하는 응답은 `5`입니다.
 
 ```bash
 .venv/bin/python launcher.py smoke --profile 256k
-.venv/bin/python launcher.py smoke --profile 256k --prompt 'KV 캐시의 역할을 한 문장으로 설명해 줘.'
 ```
 
 | 클라이언트 설정 | 값 |
@@ -52,15 +62,9 @@ GPU가 비어 있고 장치 0이 대상 카드인지 확인하세요. 아래 명
 | 경로 | `GET /v1/models`, `POST /v1/chat/completions` |
 | 기본 샘플링 | 온도 0.7, top-p 0.8, top-k 20, min-p 0, 존재 페널티 1.5, 추론 모드 끔 |
 
-512K로 설치하려면 세 단계의 `256k`를 모두 `512k`로 바꾸세요. 두 설정을 모두 설치할 때는 모델 본체와 변환 결과를 재사용합니다. 실행 중인 서버를 종료한 후 다른 프로필을 시작하세요.
+512K를 설치하려면 세 단계의 `256k`를 모두 `512k`로 바꾸세요. 두 설정을 모두 설치할 때는 모델 본체와 변환 결과를 재사용합니다. 실행 중인 서버를 종료한 후 다른 프로필을 시작하세요.
 
 로컬 서버는 루프백에서만 요청을 받습니다. 다른 기기는 [인증과 HTTPS를 적용한 LAN 게이트웨이](gateway/README.md)로 연결하세요. [운영과 문제 해결](docs/OPERATIONS.md) · [Flash-Next용 별도 설정 5종](profiles/flash-next/README.md)
-
-## 에이전트용 설치
-
-[AGENTS.md](AGENTS.md)에 사전 검사, 무결성 확인, 설치, GPU 사용 조건과 결과 보고 절차를 정리했습니다. 설치를 맡길 때 아래 지시를 복사해 사용하세요.
-
-> 이 저장소의 AGENTS.md를 읽고 256k 프로필을 설치해 줘. 먼저 하드웨어와 용량을 확인하고 CPU 테스트를 실행해 줘. 기존 모델과 서비스는 유지해 줘. GPU가 비어 있을 때만 서버를 시작해 인증과 채팅을 확인해 줘. 파일 검증, 실제 추론, 성능 측정 결과를 구분하고 키는 출력하지 마.
 
 ## 속도와 측정 조건
 
